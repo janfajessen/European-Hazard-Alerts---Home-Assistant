@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up European Hazard Alerts",
+        "description": "Configure your monitoring location. You will get MeteoAlarm severe weather alerts for your country (38 European countries) and detailed EAWS avalanche bulletins for Alpine regions within the selected radius.",
+        "data": {
+          "name": "Instance name",
+          "location": "Monitoring location and radius",
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "location": "Click the map to set the centre point. Use the slider to set the radius for EAWS avalanche coverage. Defaults to your Home Assistant home location.",
+          "scan_interval": "How often to refresh data. Minimum 10 minutes to respect API rate limits."
+        }
+      }
+    },
+    "error": {
+      "invalid_coordinates": "Invalid coordinates. Please select a point on the map.",
+      "scan_interval_too_short": "Minimum update interval is 10 minutes."
+    },
+    "abort": {
+      "already_configured": "An instance for this exact location is already configured."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "warning_active":       { "name": "Warning Active" },
+      "warning_wind":         { "name": "Wind Warning" },
+      "warning_snow_ice":     { "name": "Snow / Ice Warning" },
+      "warning_thunderstorm": { "name": "Thunderstorm Warning" },
+      "warning_fog":          { "name": "Fog Warning" },
+      "warning_high_temperature": { "name": "High Temperature Warning" },
+      "warning_low_temperature":  { "name": "Low Temperature Warning" },
+      "warning_coastal_event":    { "name": "Coastal Event Warning" },
+      "warning_forest_fire":      { "name": "Forest Fire Warning" },
+      "warning_avalanche":        { "name": "Avalanche Warning" },
+      "warning_rain":             { "name": "Rain Warning" },
+      "warning_flooding":         { "name": "Flooding Warning" },
+      "warning_rain_flood":       { "name": "Rain-Flood Warning" },
+      "avalanche_considerable":   { "name": "Avalanche Danger High (≥ 3)" }
+    },
+    "sensor": {
+      "max_severity":              { "name": "Max Severity" },
+      "active_warning_count":      { "name": "Active Warnings" },
+      "country":                   { "name": "Monitored Country" },
+      "avalanche_danger_level":    { "name": "Avalanche Danger Level" },
+      "avalanche_danger_text":     { "name": "Avalanche Danger" },
+      "avalanche_main_problem":    { "name": "Main Avalanche Problem" },
+      "avalanche_nearest_region":  { "name": "Nearest Avalanche Region" },
+      "avalanche_nearest_distance":{ "name": "Nearest Region Distance" }
+    }
+  }
+}
