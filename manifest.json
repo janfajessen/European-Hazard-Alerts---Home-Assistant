@@ -1,0 +1,13 @@
+{
+    "domain": "european_hazard_alerts",
+    "name": "European Hazard Alerts",
+    "version": "1.0.0",
+    "documentation": "https://github.com/janfajessen/european_hazard_alerts",
+    "issue_tracker": "https://github.com/janfajessen/european_hazard_alerts/issues",
+    "codeowners": ["@janfajessen"],
+    "requirements": [],
+    "dependencies": [],
+    "iot_class": "cloud_polling",
+    "config_flow": true,
+    "quality_scale": "silver"
+}
