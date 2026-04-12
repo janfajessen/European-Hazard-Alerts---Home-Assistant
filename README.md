@@ -4,9 +4,10 @@
 
 <img src="brands/logo@2x.png" width="450"/>
 
+<sub>🇩🇪 Europäische Gefahrenwarnungen · 🇪🇸 Alertas de Riesgos Europeas · 🇨🇦 Alertes de Riscos Europeus · 🇫🇷 Alertes de Risques Européens · 🇮🇹 Avvisi di Pericolo Europei · 🇵🇹 Alertas de Riscos Europeus · 🇳🇱 Europese Gevaarswaarschuwingen · 🇵🇱 Europejskie Ostrzeżenia o Zagrożeniach · 🇳🇴 Europeiske Fareadvarsler · 🇸🇪 Europeiska Farovarningar · 🇩🇰 Europæiske Fareadvarsler · 🇫🇮 Eurooppalaiset Vaaroilmoitukset · 🇮🇸 Evrópuskar Hættuviðvaranir · 🇨🇿 Evropská Varování před Nebezpečím · 🇸🇰 Európske Varovania pred Nebezpečenstvom · 🇸🇮 Evropska Opozorila o Nevarnosti · 🇭🇷 Europska Upozorenja o Opasnostima · 🇭🇺 Európai Veszélyfigyelmeztetések · 🇷🇴 Alerte de Pericole Europene · 🇧🇬 Европейски Предупреждения за Опасност · 🇬🇷 Ευρωπαϊκές Προειδοποιήσεις Κινδύνου · 🇪🇪 Euroopa Ohuhoiatused · 🇱🇻 Eiropas Bīstamības Brīdinājumi · 🇱🇹 Europos Pavojaus Perspėjimai · 🇺🇦 Європейські Попередження про Небезпеку · 🇷🇸 Европска Упозорења о Опасности · 🇧🇦 Europska Upozorenja o Opasnostima · 🇲🇰 Европски Предупредувања за Опасност · 🇷🇺 Европейские Предупреждения об Опасности · 🇲🇹 Twissijiet Ewropej dwar il-Periklu · 🇮🇱 התראות סכנה אירופאיות · 🇱🇺 Europäesch Geforwarnungen · 🏴󠁧󠁢󠁷󠁬󠁳󠁿 Rhybuddion Perygl Ewropeaidd · 🇪🇺 Europako Arrisku Alertak · 🇬🇱 Alertas de Risco Europeas · 🇳🇱 Europeeske Gefaarwarskôgings · 🇹🇷 Avrupa Tehlike Uyarıları · 🇳🇴 Europeiske Fareåtvaringar · 🇦🇱 Paralajmërime Europiane të Rrezikut</sub>
 
-![Version](https://img.shields.io/badge/version-1.5.24-blue?style=for-the-badge)
-![HA](https://img.shields.io/badge/Home%20Assistant-2024.1+-orange?style=for-the-badge&logo=home-assistant)
+![Version](https://img.shields.io/badge/version-1.0.0-blue?style=for-the-badge)
+![HA](https://img.shields.io/badge/Home%20Assistant-2024.3+-orange?style=for-the-badge&logo=home-assistant)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python)
 ![HACS](https://img.shields.io/badge/HACS-Custom-41bdf5?style=for-the-badge)
@@ -29,7 +30,7 @@ European Hazard Alerts combines **two types of European hazard data** in one int
 | Source | Coverage | Data |
 |--------|----------|------|
 | [MeteoAlarm](https://meteoalarm.org) (EUMETNET) | 38 countries | 12 types of severe weather warnings |
-| EAWS national services | 6 countries / 8 APIs | Detailed avalanche bulletins |
+| EAWS national services | 6 countries / 6 APIs | Detailed avalanche bulletins |
 
 ### How it differs from existing integrations
 
@@ -52,83 +53,72 @@ European Hazard Alerts combines **two types of European hazard data** in one int
 
 <table border="0" cellspacing="0" cellpadding="6" width="100%">
 <tr>
-<td width="20%" align="left"><sub>🇪🇸 España / Espanya / Espainia</sub></td>
-<td width="20%" align="left"><sub>🇦🇩 Andorra *</sub></td>
-<td width="20%" align="left"><sub>🇦🇱 Shqipëria</sub></td>
-<td width="20%" align="left"><sub>🇦🇲 Հայաստան</sub></td>
 <td width="20%" align="left"><sub>🇦🇹 Österreich</sub></td>
-</tr>
-<tr>
-<td width="20%" align="left"><sub>🇧🇾 Беларусь</sub></td>
 <td width="20%" align="left"><sub>🇧🇪 België / Belgique / Belgien</sub></td>
 <td width="20%" align="left"><sub>🇧🇦 Bosna i Hercegovina / Босна и Херцеговина</sub></td>
 <td width="20%" align="left"><sub>🇧🇬 България</sub></td>
 <td width="20%" align="left"><sub>🇭🇷 Hrvatska</sub></td>
 </tr>
 <tr>
+<td width="20%" align="left"><sub>🇨🇾 Κύπρος / Kıbrıs</sub></td>
 <td width="20%" align="left"><sub>🇨🇿 Česká republika</sub></td>
-<td width="20%" align="left"><sub>🇨🇾 Κύπρος / Kıbrıs *</sub></td>
 <td width="20%" align="left"><sub>🇩🇰 Danmark</sub></td>
-<td width="20%" align="left"><sub>🇪🇪 Eesti **</sub></td>
-<td width="20%" align="left"><sub>🇫🇴 Færøerne / Føroyar *</sub></td>
+<td width="20%" align="left"><sub>🇪🇪 Eesti</sub></td>
+<td width="20%" align="left"><sub>🇫🇮 Suomi / Finland</sub></td>
 </tr>
 <tr>
-<td width="20%" align="left"><sub>🇫🇮 Suomi / Finland</sub></td>
 <td width="20%" align="left"><sub>🇫🇷 France</sub></td>
-<td width="20%" align="left"><sub>🇬🇪 საქართველო</sub></td>
 <td width="20%" align="left"><sub>🇩🇪 Deutschland</sub></td>
 <td width="20%" align="left"><sub>🇬🇷 Ελλάδα</sub></td>
+<td width="20%" align="left"><sub>🇭🇺 Magyarország</sub></td>
+<td width="20%" align="left"><sub>🇮🇸 Ísland</sub></td>
 </tr>
 <tr>
-<td width="20%" align="left"><sub>🇭🇺 Magyarország</sub></td>
-<td width="20%" align="left"><sub>🇮🇪 Ireland / Éire **</sub></td>
-<td width="20%" align="left"><sub>🇮🇸 Ísland</sub></td>
+<td width="20%" align="left"><sub>🇮🇪 Ireland / Éire</sub></td>
 <td width="20%" align="left"><sub>🇮🇱 יִשְׂרָאֵל</sub></td>
 <td width="20%" align="left"><sub>🇮🇹 Italia</sub></td>
-</tr>
-<tr>
-<td width="20%" align="left"><sub>🇰🇿 Қазақстан *</sub></td>
 <td width="20%" align="left"><sub>🇱🇻 Latvija</sub></td>
-<td width="20%" align="left"><sub>🇱🇮 Liechtenstein *</sub></td>
 <td width="20%" align="left"><sub>🇱🇹 Lietuva</sub></td>
-<td width="20%" align="left"><sub>🇱🇺 Lëtzebuerg / Luxembourg / Luxemburg</sub></td>
 </tr>
 <tr>
+<td width="20%" align="left"><sub>🇱🇺 Lëtzebuerg / Luxembourg / Luxemburg</sub></td>
 <td width="20%" align="left"><sub>🇲🇹 Malta</sub></td>
-<td width="20%" align="left"><sub>🇲🇰 Северна Македонија</sub></td>
-<td width="20%" align="left"><sub>🇲🇪 Crna Gora / Črna Гора</sub></td>
-<td width="20%" align="left"><sub>🇲🇨 Monaco / Mónegue *</sub></td>
+<td width="20%" align="left"><sub>🇲🇩 Moldova</sub></td>
+<td width="20%" align="left"><sub>🇲🇪 Crna Gora / Црна Гора</sub></td>
 <td width="20%" align="left"><sub>🇳🇱 Nederland</sub></td>
 </tr>
 <tr>
+<td width="20%" align="left"><sub>🇲🇰 Северна Македонија</sub></td>
 <td width="20%" align="left"><sub>🇳🇴 Norge / Noreg</sub></td>
 <td width="20%" align="left"><sub>🇵🇱 Polska</sub></td>
 <td width="20%" align="left"><sub>🇵🇹 Portugal</sub></td>
 <td width="20%" align="left"><sub>🇷🇴 România</sub></td>
-<td width="20%" align="left"><sub>🇷🇺 Россия</sub></td>
 </tr>
 <tr>
-<td width="20%" align="left"><sub>🇷🇸 Gora / Црна Гора</sub></td>
-<td width="20%" align="left"><sub>🇸🇲 San Marino *</sub></td>
-<td width="20%" align="left"><sub>🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland **</sub></td>
+<td width="20%" align="left"><sub>🇷🇸 Srbija / Србија</sub></td>
 <td width="20%" align="left"><sub>🇸🇰 Slovensko</sub></td>
 <td width="20%" align="left"><sub>🇸🇮 Slovenija</sub></td>
+<td width="20%" align="left"><sub>🇪🇸 España / Espanya / Espainia</sub></td>
+<td width="20%" align="left"><sub>🇸🇪 Sverige</sub></td>
 </tr>
 <tr>
-<td width="20%" align="left"><sub>🇸🇪 Sverige</sub></td>
 <td width="20%" align="left"><sub>🇨🇭 Schweiz / Suisse / Svizzera / Svizra</sub></td>
-<td width="20%" align="left"><sub>🇹🇷 Türkiye</sub></td>
 <td width="20%" align="left"><sub>🇺🇦 Украïна</sub></td>
 <td width="20%" align="left"><sub>🇬🇧 United Kingdom / Cymru / Alba</sub></td>
+<td width="20%" align="left"><sub>🇦🇩 Andorra *</sub></td>
+<td width="20%" align="left"><sub>🇬🇮 Gibraltar ** <br/><sub><sub>via 🇬🇧 / 🇪🇸</sub></sub></sub></td>
 </tr>
 <tr>
-<td width="20%" align="left"><sub>🇻🇦 Città del Vaticano *</sub></td>
+<td width="20%" align="left"><sub>🇱🇮 Liechtenstein ** <br/><sub><sub>via 🇨🇭 / 🇦🇹</sub></sub></sub></td>
+<td width="20%" align="left"><sub>🇲🇨 Monaco / Mónegue ** <br/><sub><sub>via 🇫🇷</sub></sub></sub></td>
+<td width="20%" align="left"><sub>🇸🇲 San Marino ** <br/><sub><sub>via 🇮🇹</sub></sub></sub></td>
+<td width="20%" align="left"><sub>🇻🇦 Città del Vaticano ** <br/><sub><sub>via 🇮🇹</sub></sub></sub></td>
+<td width="20%" align="left"><sub>🇸🇯 Svalbard ** <br/><sub><sub>via 🇳🇴</sub></sub></sub></td>
 </tr>
 </table>
 
-Austria · Belgium · Bosnia & Herzegovina · Bulgaria · Croatia · Cyprus · Czech Republic · Denmark · Estonia · Finland · France · Germany · Greece · Hungary · Iceland · Ireland · Israel · Italy · Latvia · Lithuania · Luxembourg · Malta · Moldova · Montenegro · Netherlands · North Macedonia · Norway · Poland · Portugal · Romania · Serbia · Slovakia · Slovenia · **Spain** · Sweden · Switzerland · Ukraine · United Kingdom
-
-> ⚠️ **Andorra** has a MeteoAlarm feed URL but is not an official EUMETNET member. The integration includes it — it will work if the feed is active.
+<sub>* Andorra has a MeteoAlarm feed URL but is not an official EUMETNET member. Included — active when the feed is live.</sub><br>
+<sub>** Not a separate MeteoAlarm member. Covered entirely by the neighbouring country's official feed and included automatically.</sub>
 
 ### Warning types
 
@@ -158,7 +148,7 @@ Avalanche data is fetched from **official national services** using open APIs. A
 | 🇮🇹 **Italy** (AINEVA regions) | AINEVA | `api.bollettini.aineva.it` | IT-21 Piemonte · IT-23 Valle d'Aosta · IT-25 Lombardia · IT-34 Veneto · IT-36 Friuli-VG · IT-57 Marche · IT-MeteoMont |
 | 🇨🇭 **Switzerland** | SLF | `aws.slf.ch` | CH (full country) |
 | 🇳🇴 **Norway** | NVE/Varsom | `api01.nve.no` | NO (all regions) |
-| 🇩🇪 **Germany** (Bavaria) | LWD Bayern | `lawinenwarndienst-bayern.de` | DE-BY (6 regions) |
+| 🇩🇪 **Germany** (Bavaria) | LWD Bayern | `lawinenwarndienst-bayern.de` | DE-BY (10 regions) |
 | 🇪🇸 **Spain** (Val d'Aran) | Lauegi | `api.lauegi.report` | ES-CT-L |
 
 ### Countries without open avalanche API
@@ -171,25 +161,25 @@ These countries are EAWS members but **do not publish machine-readable bulletin 
 | 🇪🇸 **Spain** (Aragon, Catalonia) | AEMET/ICGC publish PDF-only bulletins |
 | 🇦🇩 **Andorra** | meteo.ad is HTML-only, no API |
 | 🇫🇮 **Finland** | Ilmatieteenlaitos: no open API confirmed |
-| 🇬🇧 **Great Britain** | SAIS: no open JSON API |
+| 🇬🇧 **Great Britain** | SAIS (Scotland): no open JSON API |
 | 🇮🇸 **Iceland** | No open API |
 | 🇵🇱 **Poland** | No open API |
 | 🇷🇴 **Romania** | No open API |
 | 🇸🇰 **Slovakia** | No open API |
-| 🇸🇮 **Slovenia** | Very limited |
+| 🇸🇮 **Slovenia** | Very limited, no stable endpoint |
 | 🇨🇿 **Czechia** | No open API |
 
-> The region **geometry** (polygons) for all 16 EAWS countries is available from `regions.avalanches.org` — this is used for map pins. But without bulletin data, pins will not appear for regions without API coverage.
+> The region **geometry** (polygons) for all 16 EAWS countries is available from `regions.avalanches.org` — this is used for map pins. Without bulletin data, pins will not appear for regions without API coverage.
 
 ### Avalanche coverage for Andorra
 
-From **Encamp (1240m)** with a radius of 150 km, the following regions with live data are within range:
+From **Encamp (1240m)** with a radius of 150 km, regions with live data within range:
 
-- **Val d'Aran** (ES-CT-L) — ~65 km  
-- **Ariège / Haute-Garonne** (FR) — would be ~80–100 km, but France has no keyless API  
-- **Lleida Pyrenees** (ES-CT) — ~90 km, but ICGC is PDF-only  
+- **Val d'Aran** (ES-CT-L) — ~65 km ✅
+- **French Pyrenees** (Ariège / Haute-Garonne) — ~80–100 km, but France has no keyless API ❌
+- **Catalan Pyrenees** (ES-CT) — ~90 km, but ICGC is PDF-only ❌
 
-With a 250 km radius you also reach **Albina regions** (AT-07 Tyrol, IT-32-BZ South Tyrol) and **Swiss SLF** regions.
+Swiss SLF and Italian AINEVA/Albina regions are ~600–800 km away and require a very large radius to reach.
 
 ---
 
@@ -231,8 +221,8 @@ With a 250 km radius you also reach **Albina regions** (AT-07 Tyrol, IT-32-BZ So
 
 One pin per EAWS region within your radius with **danger level ≥ 2 (Moderate)**:
 - Appear on the **HA map** (`/lovelace/map`)
-- Listed in the **device page** alongside all other entities  
-- Centroid of the official EAWS forecast region polygon  
+- Listed in the **device page** alongside all other entities
+- Centroid of the official EAWS forecast region polygon
 - Icon reflects danger level: `①` → `⑤`
 - Retired automatically when danger drops below 2 or region leaves radius
 
@@ -331,16 +321,30 @@ automation:
 
 ## Translations
 
-| Language | Status |
-|----------|--------|
-| English (`en`) | ✅ |
-| Spanish (`es`) | ✅ |
-| Catalan (`ca`) | ✅ |
-| French (`fr`) | ✅ |
-| German (`de`) | ✅ |
-| + 33 more | 🔜 Contributions welcome |
+| Language | Status | Language | Status |
+|----------|--------|----------|--------|
+| English (`en`) | ✅ | Spanish (`es`) | ✅ |
+| Catalan (`ca`) | ✅ | French (`fr`) | ✅ |
+| German (`de`) | ✅ | Italian (`it`) | 🔜 |
+| Portuguese (`pt`) | 🔜 | Dutch (`nl`) | 🔜 |
+| Polish (`pl`) | 🔜 | Norwegian Bokmål (`nb`) | 🔜 |
+| Norwegian Nynorsk (`nn`) | 🔜 | Swedish (`sv`) | 🔜 |
+| Danish (`da`) | 🔜 | Finnish (`fi`) | 🔜 |
+| Icelandic (`is`) | 🔜 | Czech (`cs`) | 🔜 |
+| Slovak (`sk`) | 🔜 | Slovenian (`sl`) | 🔜 |
+| Croatian (`hr`) | 🔜 | Hungarian (`hu`) | 🔜 |
+| Romanian (`ro`) | 🔜 | Bulgarian (`bg`) | 🔜 |
+| Greek (`el`) | 🔜 | Estonian (`et`) | 🔜 |
+| Latvian (`lv`) | 🔜 | Lithuanian (`lt`) | 🔜 |
+| Ukrainian (`uk`) | 🔜 | Serbian (`sr`) | 🔜 |
+| Bosnian (`bs`) | 🔜 | Macedonian (`mk`) | 🔜 |
+| Albanian (`sq`) | 🔜 | Russian (`ru`) | 🔜 |
+| Maltese (`mt`) | 🔜 | Hebrew (`he`) | 🔜 |
+| Luxembourgish (`lb`) | 🔜 | Welsh (`cy`) | 🔜 |
+| Basque (`eu`) | 🔜 | Galician (`gl`) | 🔜 |
+| West Frisian (`fy`) | 🔜 | Turkish (`tr`) | 🔜 |
 
-Base all translations on `strings.json`.
+Contributions welcome. Base all new translations on `strings.json`.
 
 ---
 
@@ -350,5 +354,4 @@ MIT — see [LICENSE](LICENSE)
 
 ---
 
-*Part of the [@janfajessen](https://github.com/janfajessen) HACS collection: `seismic_world_earthquakes` · `volcano_world` · `firms_nasa_fires` · `andorra_meteo` · `andorra_bus` · and others.*
-
+*Part of the [@janfajessen](https://github.com/janfajessen) HACS collection: [`seismic_world_earthquakes`](https://github.com/janfajessen/seismic_world_earthquakes) · [`volcano_world`](https://github.com/janfajessen/volcano_world) · [`firms_nasa_fires`](https://github.com/janfajessen/firms_nasa_fires) · [`andorra_meteo`](https://github.com/janfajessen/andorra_meteo) · [`andorra_bus`](https://github.com/janfajessen/andorra_bus) · and others.*
