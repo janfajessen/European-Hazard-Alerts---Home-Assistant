@@ -1,6 +1,9 @@
 <div align="center">
 
-# 🌍 European Hazard Alerts
+# European Hazard Alerts
+
+<img src="brands/logo@2x.png" width="450"/>
+
 
 ![Version](https://img.shields.io/badge/version-1.5.24-blue?style=for-the-badge)
 ![HA](https://img.shields.io/badge/Home%20Assistant-2024.1+-orange?style=for-the-badge&logo=home-assistant)
@@ -242,6 +245,8 @@ One pin per EAWS region within your radius with **danger level ≥ 2 (Moderate)*
 1. HACS → Integrations → ⋮ → Custom repositories
 2. Add `https://github.com/janfajessen/european_hazard_alerts` as **Integration**
 3. Search "European Hazard Alerts" → Install → Restart Home Assistant
+
+<img src="brands/icon@2x.png" width="100"/>
 
 ### Manual
 
