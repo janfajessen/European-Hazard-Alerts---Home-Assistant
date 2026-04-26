@@ -2,7 +2,7 @@
 
 # European Hazard Alerts <br> Home Assistant Integration
 
-<img src="brands/logo@2x.png" width="450"/>
+<img src="https://github.com/janfajessen/European-Hazard-Alerts---Home-Assistant/blob/d708f9e05afe29cf55c5d9d77eec27a1c508aace/brand/logo%402x.png" width="450"/>
 
 <sub> Europäische Gefahrenwarnungen · Alertas de Riesgos Europeas · Alertes de Riscos Europeus · Alertes de Risques Européens · Avvisi di Pericolo Europei · Alertas de Riscos Europeus · Europese Gevaarswaarschuwingen · Europejskie Ostrzeżenia o Zagrożeniach · Europeiske Fareadvarsler · Europeiska Farovarningar · Europæiske Fareadvarsler · Eurooppalaiset Vaaroilmoitukset · Evrópuskar Hættuviðvaranir · Evropská Varování před Nebezpečím · Európske Varovania pred Nebezpečenstvom · Evropska Opozorila o Nevarnosti · Europska Upozorenja o Opasnostima · Európai Veszélyfigyelmeztetések · Alerte de Pericole Europene · Европейски Предупреждения за Опасност · Ευρωπαϊκές Προειδοποιήσεις Κινδύνου · Euroopa Ohuhoiatused · Европейские Предупреждения об Опасности · Paralajmërime Europiane të Rrezikut · Eiropas Bīstamības Brīdinājumi · Europos Pavojaus Perspėjimai · Європейські Попередження про Небезпеку · Европска Упозорења о Опасности · Europska Upozorenja o Opasnostima · Европски Предупредувања за Опасност · Twissijiet Ewropej dwar il-Periklu · התראות סכנה אירופאיות · Europäesch Geforwarnungen · Rhybuddion Perygl Ewropeaidd · Europako Arrisku Alertak · Alertas de Risco Europeas · Europeeske Gefaarwarskôgings · Avrupa Tehlike Uyarıları · Uropeiske Fareåtvaringar </sub>
 
@@ -236,7 +236,7 @@ One pin per EAWS region within your radius with **danger level ≥ 2 (Moderate)*
 2. Add `https://github.com/janfajessen/european_hazard_alerts` as **Integration**
 3. Search "European Hazard Alerts" → Install → Restart Home Assistant
 
-<img src="brands/icon@2x.png" width="100"/>
+<img src="https://github.com/janfajessen/European-Hazard-Alerts---Home-Assistant/blob/d708f9e05afe29cf55c5d9d77eec27a1c508aace/brand/icon%402x.png" width="100"/>
 
 ### Manual
 
