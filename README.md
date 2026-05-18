@@ -6,7 +6,7 @@
 
 <sub> Europäische Gefahrenwarnungen · Alertas de Riesgos Europeas · Alertes de Riscos Europeus · Alertes de Risques Européens · Avvisi di Pericolo Europei · Alertas de Riscos Europeus · Europese Gevaarswaarschuwingen · Europejskie Ostrzeżenia o Zagrożeniach · Europeiske Fareadvarsler · Europeiska Farovarningar · Europæiske Fareadvarsler · Eurooppalaiset Vaaroilmoitukset · Evrópuskar Hættuviðvaranir · Evropská Varování před Nebezpečím · Európske Varovania pred Nebezpečenstvom · Evropska Opozorila o Nevarnosti · Europska Upozorenja o Opasnostima · Európai Veszélyfigyelmeztetések · Alerte de Pericole Europene · Европейски Предупреждения за Опасност · Ευρωπαϊκές Προειδοποιήσεις Κινδύνου · Euroopa Ohuhoiatused · Европейские Предупреждения об Опасности · Paralajmërime Europiane të Rrezikut · Eiropas Bīstamības Brīdinājumi · Europos Pavojaus Perspėjimai · Європейські Попередження про Небезпеку · Европска Упозорења о Опасности · Europska Upozorenja o Opasnostima · Европски Предупредувања за Опасност · Twissijiet Ewropej dwar il-Periklu · התראות סכנה אירופאיות · Europäesch Geforwarnungen · Rhybuddion Perygl Ewropeaidd · Europako Arrisku Alertak · Alertas de Risco Europeas · Europeeske Gefaarwarskôgings · Avrupa Tehlike Uyarıları · Uropeiske Fareåtvaringar </sub>
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.0.3-blue?style=for-the-badge)
 ![HA](https://img.shields.io/badge/Home%20Assistant-2024.3+-orange?style=for-the-badge&logo=home-assistant)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python)
@@ -233,7 +233,7 @@ One pin per EAWS region within your radius with **danger level ≥ 2 (Moderate)*
 ### Via HACS (recommended)
 
 1. HACS → Integrations → ⋮ → Custom repositories
-2. Add `https://github.com/janfajessen/european_hazard_alerts` as **Integration**
+2. Add `https://github.com/janfajessen/European-Hazard-Alerts---Home-Assistant` as **Integration**
 3. Search "European Hazard Alerts" → Install → Restart Home Assistant
 
 <img src="https://github.com/janfajessen/European-Hazard-Alerts---Home-Assistant/blob/d708f9e05afe29cf55c5d9d77eec27a1c508aace/brand/icon%402x.png" width="100"/>
