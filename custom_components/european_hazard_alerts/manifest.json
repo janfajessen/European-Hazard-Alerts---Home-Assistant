@@ -1,7 +1,7 @@
 {
     "domain": "european_hazard_alerts",
     "name": "European Hazard Alerts",
-    "version": "1.0.0",
+    "version": "1.0.3",
     "documentation": "https://github.com/janfajessen/European-Hazard-Alerts---Home-Assistant",
     "issue_tracker": "https://github.com/janfajessen/European-Hazard-Alerts---Home-Assistant/issues",
     "codeowners": ["@janfajessen"],
