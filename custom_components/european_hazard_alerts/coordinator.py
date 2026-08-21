@@ -386,9 +386,11 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
                 return
             self.latitude = lat
             self.longitude = lon
-            # Location moved, the country and cached EAWS centroids may no longer apply
+            # Location moved: country detection and nearest-region distances must be recomputed.
+            # EAWS centroids are static and remain valid.
             self._country_code = None
-            await self.async_refresh()
+            # Request a debounced refresh and let the coordinator coalesce bursts.
+            self.hass.async_create_task(self.async_request_refresh())
 
         self._unsub_track_home = self.hass.bus.async_listen(
             EVENT_CORE_CONFIG_UPDATE, _async_update_home_location
