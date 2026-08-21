@@ -6,6 +6,7 @@ DOMAIN = "european_hazard_alerts"
 # Config keys
 CONF_RADIUS = "radius"
 CONF_SCAN_INTERVAL = "scan_interval"
+CONF_TRACK_HOME = "track_home"
 
 # Defaults
 DEFAULT_RADIUS = 200.0          # km

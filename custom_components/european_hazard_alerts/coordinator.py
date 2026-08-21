@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from collections.abc import Callable
 from datetime import timedelta
 from math import asin, cos, radians, sin, sqrt
 from xml.etree import ElementTree as ET
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
-from homeassistant.core import HomeAssistant
+from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE, EVENT_CORE_CONFIG_UPDATE
+from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
@@ -18,6 +19,7 @@ from .const import (
     AWARENESS_TYPES,
     CONF_RADIUS,
     CONF_SCAN_INTERVAL,
+    CONF_TRACK_HOME,
     COUNTRY_TO_FEED,
     DEFAULT_RADIUS,
     DEFAULT_SCAN_INTERVAL,
@@ -347,6 +349,7 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         self.entry = entry
+        self.track_home: bool = entry.data.get(CONF_TRACK_HOME, False)
         self.latitude: float  = entry.data[CONF_LATITUDE]
         self.longitude: float = entry.data[CONF_LONGITUDE]
         self.radius: float    = entry.data.get(CONF_RADIUS, DEFAULT_RADIUS)
@@ -354,6 +357,13 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
         # regionID → (lat, lon) centroid from unified GeoJSON
         self._eaws_centroids: dict[str, tuple[float, float]] = {}
         self._eaws_regions_loaded = False
+        self._unsub_track_home: Callable[[], None] | None = None
+
+        if self.track_home:
+            # Always start from HA's current home location, it may have
+            # moved since the config entry was created (e.g. via a mobile app)
+            self.latitude = hass.config.latitude
+            self.longitude = hass.config.longitude
 
         super().__init__(
             hass,
@@ -363,6 +373,32 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
                 minutes=entry.data.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
             ),
         )
+
+    def async_track_home(self) -> None:
+        """Start tracking changes to HA's home location."""
+        if not self.track_home or self._unsub_track_home:
+            return
+
+        async def _async_update_home_location(_event: Event | None = None) -> None:
+            lat = self.hass.config.latitude
+            lon = self.hass.config.longitude
+            if (lat, lon) == (self.latitude, self.longitude):
+                return
+            self.latitude = lat
+            self.longitude = lon
+            # Location moved, the country and cached EAWS centroids may no longer apply
+            self._country_code = None
+            await self.async_refresh()
+
+        self._unsub_track_home = self.hass.bus.async_listen(
+            EVENT_CORE_CONFIG_UPDATE, _async_update_home_location
+        )
+
+    def async_untrack_home(self) -> None:
+        """Stop tracking changes to HA's home location."""
+        if self._unsub_track_home:
+            self._unsub_track_home()
+            self._unsub_track_home = None
 
     # ── Main update ───────────────────────────────────────────────────────────
 
@@ -427,7 +463,9 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
                     _LOGGER.debug("Detected country code: %s", code)
                     return code
         except Exception as err:  # noqa: BLE001
-            _LOGGER.warning("Nominatim reverse geocoding failed: %s", err)
+            _LOGGER.warning(
+                "Nominatim reverse geocoding failed: %s: %s", type(err).__name__, err
+            )
         return None
 
     # ── MeteoAlarm ────────────────────────────────────────────────────────────
@@ -452,7 +490,9 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
             )
             return parsed
         except Exception as err:  # noqa: BLE001
-            _LOGGER.error("MeteoAlarm fetch exception: %s", err)
+            _LOGGER.warning(
+                "MeteoAlarm fetch exception: %s: %s", type(err).__name__, err
+            )
             return []
 
     def _parse_atom(self, xml_text: str) -> list[dict]:
@@ -547,7 +587,9 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
                         "EAWS regions GeoJSON HTTP %s", resp.status
                     )
         except Exception as err:  # noqa: BLE001
-            _LOGGER.warning("Could not load EAWS regions GeoJSON: %s", err)
+            _LOGGER.warning(
+                "Could not load EAWS regions GeoJSON: %s: %s", type(err).__name__, err
+            )
         finally:
             self._eaws_regions_loaded = True
 

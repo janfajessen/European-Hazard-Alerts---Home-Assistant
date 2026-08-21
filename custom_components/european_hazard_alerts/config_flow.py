@@ -12,6 +12,7 @@ from homeassistant.helpers import selector
 from .const import (
     CONF_RADIUS,
     CONF_SCAN_INTERVAL,
+    CONF_TRACK_HOME,
     DEFAULT_RADIUS,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
@@ -33,17 +34,24 @@ class EuropeanHazardConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
+            track_home: bool = bool(user_input.get(CONF_TRACK_HOME, False))
             location: dict = user_input.get("location", {})
-            lat: float = location.get("latitude", self.hass.config.latitude)
-            lon: float = location.get("longitude", self.hass.config.longitude)
+            if track_home:
+                lat: float = self.hass.config.latitude
+                lon: float = self.hass.config.longitude
+            else:
+                lat = location.get("latitude", self.hass.config.latitude)
+                lon = location.get("longitude", self.hass.config.longitude)
             # LocationSelector returns radius in metres when radius=True
             radius_m: float = location.get("radius", DEFAULT_RADIUS * 1000)
             radius_km: float = round(radius_m / 1000, 1)
 
-            name: str = user_input.get(
-                CONF_NAME,
-                f"European Hazard Alerts {lat:.2f},{lon:.2f}",
+            default_name = (
+                "European Hazard Alerts (Home)"
+                if track_home
+                else f"European Hazard Alerts {lat:.2f},{lon:.2f}"
             )
+            name: str = user_input.get(CONF_NAME, default_name)
             scan_interval: int = int(
                 user_input.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
             )
@@ -53,8 +61,9 @@ class EuropeanHazardConfigFlow(ConfigFlow, domain=DOMAIN):
             elif scan_interval < MIN_SCAN_INTERVAL:
                 errors[CONF_SCAN_INTERVAL] = "scan_interval_too_short"
             else:
-                # Unique ID prevents exact-duplicate locations
-                unique_id = f"{lat:.4f}_{lon:.4f}"
+                # Unique ID prevents duplicates: one "home"-tracking entry,
+                # or one entry per exact static location
+                unique_id = "home" if track_home else f"{lat:.4f}_{lon:.4f}"
                 await self.async_set_unique_id(unique_id)
                 self._abort_if_unique_id_configured()
 
@@ -66,6 +75,7 @@ class EuropeanHazardConfigFlow(ConfigFlow, domain=DOMAIN):
                         CONF_LONGITUDE:     lon,
                         CONF_RADIUS:        radius_km,
                         CONF_SCAN_INTERVAL: scan_interval,
+                        CONF_TRACK_HOME:    track_home,
                     },
                 )
 
@@ -80,6 +90,9 @@ class EuropeanHazardConfigFlow(ConfigFlow, domain=DOMAIN):
                 vol.Required(CONF_NAME, default="European Hazard Alerts"): selector.TextSelector(
                     selector.TextSelectorConfig(type=selector.TextSelectorType.TEXT)
                 ),
+                vol.Required(
+                    CONF_TRACK_HOME, default=False
+                ): selector.BooleanSelector(),
                 vol.Required("location", default=default_location): selector.LocationSelector(
                     selector.LocationSelectorConfig(radius=True)
                 ),

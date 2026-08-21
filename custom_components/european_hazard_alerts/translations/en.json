@@ -6,11 +6,13 @@
         "description": "Configure your monitoring location. You will get MeteoAlarm severe weather alerts for your country (38 European countries) and detailed EAWS avalanche bulletins for Alpine regions within the selected radius.",
         "data": {
           "name": "Instance name",
+          "track_home": "Track Home Assistant's home location",
           "location": "Monitoring location and radius",
           "scan_interval": "Update interval"
         },
         "data_description": {
-          "location": "Click the map to set the centre point. Use the slider to set the radius for EAWS avalanche coverage. Defaults to your Home Assistant home location.",
+          "track_home": "When enabled, this instance follows your Home Assistant home location and updates automatically whenever it changes, for example via a mobile app updating the home zone.",
+          "location": "Click the map to set the centre point. Use the slider to set the radius for EAWS avalanche coverage. Defaults to your Home Assistant home location. Ignored while tracking the home location.",
           "scan_interval": "How often to refresh data. Minimum 10 minutes to respect API rate limits."
         }
       }
@@ -20,7 +22,7 @@
       "scan_interval_too_short": "Minimum update interval is 10 minutes."
     },
     "abort": {
-      "already_configured": "An instance for this exact location is already configured."
+      "already_configured": "An instance for this exact location (or the home-tracking instance) is already configured."
     }
   },
   "entity": {
