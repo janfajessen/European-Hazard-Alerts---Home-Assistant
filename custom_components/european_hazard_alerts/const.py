@@ -91,7 +91,7 @@ COUNTRY_TO_FEED: dict[str, str] = {
 # ── Nominatim (reverse geocoding) ───────────────────────────────────────────
 NOMINATIM_URL = (
     "https://nominatim.openstreetmap.org/reverse"
-    "?lat={lat}&lon={lon}&format=json&zoom=3"
+    "?lat={lat}&lon={lon}&format=json&zoom=10&addressdetails=1"
 )
 NOMINATIM_HEADERS = {
     "User-Agent": "HomeAssistant-EuropeanHazardAlerts/1.0 (github.com/janfajessen)"
