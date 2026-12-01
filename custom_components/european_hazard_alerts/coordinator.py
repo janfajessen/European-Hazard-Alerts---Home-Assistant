@@ -3,21 +3,25 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import unicodedata
+from collections.abc import Callable
 from datetime import timedelta
 from math import asin, cos, radians, sin, sqrt
 from xml.etree import ElementTree as ET
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
-from homeassistant.core import HomeAssistant
+from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE, EVENT_CORE_CONFIG_UPDATE
+from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .const import (
     AWARENESS_LEVELS,
     AWARENESS_TYPES,
     CONF_RADIUS,
     CONF_SCAN_INTERVAL,
+    CONF_TRACK_HOME,
     COUNTRY_TO_FEED,
     DEFAULT_RADIUS,
     DEFAULT_SCAN_INTERVAL,
@@ -156,6 +160,26 @@ def _geom_centroid(geometry: dict) -> tuple[float, float]:
 def _xml_text(el, ns: str, tag: str) -> str:
     child = el.find(f"{{{ns}}}{tag}")
     return (child.text or "").strip() if child is not None else ""
+
+
+def _normalize_name(name: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", name)
+    stripped = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return " ".join(stripped.lower().replace("-", " ").split())
+
+
+def _area_matches(area_desc: str, region_names: set[str]) -> bool:
+    """True if a MeteoAlarm areaDesc refers to one of the location's place names."""
+    for part in area_desc.split("/"):
+        area = _normalize_name(part)
+        if area and any(area in r or r in area for r in region_names):
+            return True
+    return False
+
+
+def _is_expired(until: str | None, now) -> bool:
+    parsed = dt_util.parse_datetime(until) if until else None
+    return parsed is not None and parsed < now
 
 
 def _event_to_awareness_type(event_text: str) -> int | None:
@@ -347,13 +371,23 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         self.entry = entry
+        self.track_home: bool = entry.data.get(CONF_TRACK_HOME, False)
         self.latitude: float  = entry.data[CONF_LATITUDE]
         self.longitude: float = entry.data[CONF_LONGITUDE]
         self.radius: float    = entry.data.get(CONF_RADIUS, DEFAULT_RADIUS)
         self._country_code: str | None = None
+        # Normalised place names (state/county/...) of the current location for MeteoAlarm area matching
+        self._region_names: set[str] = set()
         # regionID → (lat, lon) centroid from unified GeoJSON
         self._eaws_centroids: dict[str, tuple[float, float]] = {}
         self._eaws_regions_loaded = False
+        self._unsub_track_home: Callable[[], None] | None = None
+
+        if self.track_home:
+            # Always start from HA's current home location, it may have
+            # moved since the config entry was created (e.g. via a mobile app)
+            self.latitude = hass.config.latitude
+            self.longitude = hass.config.longitude
 
         super().__init__(
             hass,
@@ -363,6 +397,35 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
                 minutes=entry.data.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
             ),
         )
+
+    def async_track_home(self) -> None:
+        """Start tracking changes to HA's home location."""
+        if not self.track_home or self._unsub_track_home:
+            return
+
+        async def _async_update_home_location(_event: Event | None = None) -> None:
+            lat = self.hass.config.latitude
+            lon = self.hass.config.longitude
+            if (lat, lon) == (self.latitude, self.longitude):
+                return
+            self.latitude = lat
+            self.longitude = lon
+            # Location moved: country detection and nearest-region distances must be recomputed.
+            # EAWS centroids are static and remain valid.
+            self._country_code = None
+            self._region_names = set()
+            # Request a debounced refresh and let the coordinator coalesce bursts.
+            self.hass.async_create_task(self.async_request_refresh())
+
+        self._unsub_track_home = self.hass.bus.async_listen(
+            EVENT_CORE_CONFIG_UPDATE, _async_update_home_location
+        )
+
+    def async_untrack_home(self) -> None:
+        """Stop tracking changes to HA's home location."""
+        if self._unsub_track_home:
+            self._unsub_track_home()
+            self._unsub_track_home = None
 
     # ── Main update ───────────────────────────────────────────────────────────
 
@@ -423,11 +486,24 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
             async with session.get(url, headers=NOMINATIM_HEADERS, timeout=10) as resp:
                 if resp.status == 200:
                     data = await resp.json(content_type=None)
-                    code = data.get("address", {}).get("country_code", "").upper()
-                    _LOGGER.debug("Detected country code: %s", code)
+                    address = data.get("address", {})
+                    code = address.get("country_code", "").upper()
+                    names: set[str] = set()
+                    for key in (
+                        "state", "region", "state_district", "province",
+                        "county", "municipality", "city", "town",
+                    ):
+                        for part in str(address.get(key, "")).split("/"):
+                            norm = _normalize_name(part)
+                            if norm:
+                                names.add(norm)
+                    self._region_names = names
+                    _LOGGER.debug("Detected country %s, regions %s", code, names)
                     return code
         except Exception as err:  # noqa: BLE001
-            _LOGGER.warning("Nominatim reverse geocoding failed: %s", err)
+            _LOGGER.warning(
+                "Nominatim reverse geocoding failed: %s: %s", type(err).__name__, err
+            )
         return None
 
     # ── MeteoAlarm ────────────────────────────────────────────────────────────
@@ -447,12 +523,23 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
                     return []
                 text = await resp.text()
             parsed = self._parse_atom(text)
+            total = len(parsed)
+            now = dt_util.utcnow()
+            parsed = [w for w in parsed if not _is_expired(w.get("until"), now)]
+            if self._region_names:
+                parsed = [
+                    w for w in parsed
+                    if _area_matches(w.get("region", ""), self._region_names)
+                ]
             _LOGGER.debug(
-                "MeteoAlarm: %d warnings for %s", len(parsed), self._country_code
+                "MeteoAlarm: %d of %d warnings relevant for %s %s",
+                len(parsed), total, self._country_code, sorted(self._region_names),
             )
             return parsed
         except Exception as err:  # noqa: BLE001
-            _LOGGER.error("MeteoAlarm fetch exception: %s", err)
+            _LOGGER.warning(
+                "MeteoAlarm fetch exception: %s: %s", type(err).__name__, err
+            )
             return []
 
     def _parse_atom(self, xml_text: str) -> list[dict]:
@@ -547,7 +634,9 @@ class EuropeanHazardCoordinator(DataUpdateCoordinator[dict]):
                         "EAWS regions GeoJSON HTTP %s", resp.status
                     )
         except Exception as err:  # noqa: BLE001
-            _LOGGER.warning("Could not load EAWS regions GeoJSON: %s", err)
+            _LOGGER.warning(
+                "Could not load EAWS regions GeoJSON: %s: %s", type(err).__name__, err
+            )
         finally:
             self._eaws_regions_loaded = True
 

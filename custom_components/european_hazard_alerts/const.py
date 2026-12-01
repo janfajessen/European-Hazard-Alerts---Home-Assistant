@@ -6,6 +6,7 @@ DOMAIN = "european_hazard_alerts"
 # Config keys
 CONF_RADIUS = "radius"
 CONF_SCAN_INTERVAL = "scan_interval"
+CONF_TRACK_HOME = "track_home"
 
 # Defaults
 DEFAULT_RADIUS = 200.0          # km
@@ -90,7 +91,7 @@ COUNTRY_TO_FEED: dict[str, str] = {
 # ── Nominatim (reverse geocoding) ───────────────────────────────────────────
 NOMINATIM_URL = (
     "https://nominatim.openstreetmap.org/reverse"
-    "?lat={lat}&lon={lon}&format=json&zoom=3"
+    "?lat={lat}&lon={lon}&format=json&zoom=10&addressdetails=1"
 )
 NOMINATIM_HEADERS = {
     "User-Agent": "HomeAssistant-EuropeanHazardAlerts/1.0 (github.com/janfajessen)"
